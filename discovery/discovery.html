@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Nicole ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #c4001a;
+  font-family: 'Great Vibes', cursive;
+  overflow-x: hidden;
+}
+
+/* Floating hearts with varied size & duration */
+.heart {
+  position: fixed;
+  opacity: 0.25;
+  animation: float linear infinite;
+}
+
+.heart:nth-child(1) { left:10%; font-size: 28px; animation-duration: 12s; }
+.heart:nth-child(2) { left:35%; font-size: 32px; animation-duration: 14s; }
+.heart:nth-child(3) { left:60%; font-size: 36px; animation-duration: 16s; }
+.heart:nth-child(4) { left:85%; font-size: 30px; animation-duration: 18s; }
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-120vh); }
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 60px 20px;
+  text-align: center;
+  color: black;
+}
+
+/* PAGE 1 Card */
+#page1.card {
+  background: #c4001a;
+  border-radius: 35px;
+  padding: 120px 80px 80px 80px;
+  position: relative;
+  border: 6px solid #8b0000;
+}
+
+/* PAGE 2 Card – smaller frame */
+#page2.card {
+  background: #c4001a;
+  border-radius: 35px;
+  padding: 80px 60px 60px 60px; /* smaller padding */
+  position: relative;
+  border: 6px solid #8b0000;
+}
+
+/* Circular Photo – 8cm DIAMETER */
+.circle-photo {
+  width: 8cm;
+  height: 8cm;
+  border-radius: 50%;
+  border: 6px solid #8b0000;
+  object-fit: cover;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+h1 {
+  font-size: 70px;
+  margin-bottom: 15px;
+}
+
+#page1-text, #page2 p {
+  font-size: 30px;
+  line-height: 1.35;
+  margin-top: 40px;
+}
+
+.question-row {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.question-text {
+  font-size: 34px;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 28px;
+  font-family: 'Great Vibes', cursive;
+  background: #8b0000;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #5c0000;
+}
+
+#page2 {
+  display: none;
+}
+
+.buttons {
+  margin-top: 40px;
+}
+
+.signature {
+  margin-top: 45px;
+  font-size: 34px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  #page1.card, #page2.card {
+    padding: 100px 40px 60px 40px;
+  }
+
+  .circle-photo {
+    width: 6cm;
+    height: 6cm;
+    top: 15px;
+    left: 15px;
+  }
+
+  h1 {
+    font-size: 50px;
+  }
+
+  #page1-text, #page2 p {
+    font-size: 24px;
+  }
+
+  .question-text {
+    font-size: 28px;
+  }
+
+  button {
+    padding: 12px 30px;
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<span class="heart">❤️</span>
+<span class="heart">❤️</span>
+<span class="heart">❤️</span>
+<span class="heart">❤️</span>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="page1" class="card">
+
+  <img src="photo2.jpeg" class="circle-photo">
+
+  <h1>Nicole ❤️</h1>
+
+  <p id="page1-text">
+    Hello my love ❤️<br><br>
+    You’re one of a kind, beautiful in every way,<br>
+    and being around you makes me feel alive, wanted and completely captivated.<br><br>
+    I can’t stop thinking about you and I’m dying to show you just how much I want you 😉
+  </p>
+
+  <div class="question-row">
+    <div class="question-text">Will you be my Valentine?</div>
+    <button onclick="goNext()">Yes 💖</button>
+  </div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="card">
+
+  <h1>My Valentine 💐</h1>
+
+  <p>
+    Definitely the best choice I made, thank you for everything and always feel appreciated.<br>
+    I am happy we made it this far and I do hope for many more.<br>
+    It is our first valentines and in that spirit we will definitely plan something.<br>
+    I can't wait to create unforgettable memories together ❤️ <br><br>
+    Happy valentines my love 💖💖💖 
+  </p>
+
+  <div class="buttons">
+    <button onclick="goBack()">Back</button>
+  </div>
+
+  <div class="signature">
+    <b>Francis<b> ❤️
+  </div>
+
+</div>
+
+</div>
+
+<!-- Background Music -->
+<audio id="bg-music" loop>
+  <source src="romantic-music.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+function goNext() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+}
+
+function goBack() {
+  document.getElementById("page2").style.display = "none";
+  document.getElementById("page1").style.display = "block";
+}
+
+// Play music on page load
+window.onload = function() {
+  const music = document.getElementById("bg-music");
+  music.volume = 0.3; // lower volume
+  music.play().catch(() => console.log("Music autoplay blocked"));
+};
+</script>
+
+</body>
+</html>
